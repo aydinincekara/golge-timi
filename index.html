@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Gölge Timi</title>
+<meta name="description" content="Telefonda gerçek alanda, bilgisayarda sanal haritada oynanan Türkçe operasyon oyunu. Ekibini kur, bombayı imha et, rehineyi kurtar.">
+<meta name="theme-color" content="#1B2017">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="preload" href="yazi/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body data-ekran="yukleniyor">
+<!-- Gölge Timi 1. sürüm: Operasyon. Kod kod/ klasöründe bölüm bölüm durur. MP3'lerini sound/ klasörüne koy. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-ayar" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 10.500h11M24 10.500h4M4 21.500h4M17 21.500h11"/><circle cx="19.500" cy="10.500" r="4"/><circle cx="12.500" cy="21.500" r="4"/></g></symbol>
+<symbol id="s-x" viewBox="0 0 32 32"><path d="M8 8l16 16M24 8L8 24" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round"/></symbol>
+<symbol id="s-ates" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round"><circle cx="24" cy="24" r="12"/><path d="M24 4v11M24 33v11M4 24h11M33 24h11"/></g><circle cx="24" cy="24" r="3" fill="currentColor"/></symbol>
+<symbol id="s-durbun" viewBox="0 0 48 48"><path d="M8 16h20v16H8zM28 13h10v22H28zM4 19h4v10H4z" fill="currentColor"/><path d="M15 16v-4h6v4" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+<symbol id="s-sarjor" viewBox="0 0 48 48"><path d="M17 5h14l3 34-16 4z" fill="currentColor"/><path d="M20 12h9M20.500 19h9M21 26h9.500" stroke="#1B2017" stroke-width="2.600"/></symbol>
+<symbol id="s-bomba" viewBox="0 0 48 48"><path d="M24 15c8 0 12 6 12 14s-5 14-12 14-12-6-12-14 4-14 12-14z" fill="currentColor"/><path d="M19 9h10v6H19zM29 8c6 1 9 5 9 11" fill="currentColor" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></symbol>
+<symbol id="s-comel" viewBox="0 0 48 48"><circle cx="27" cy="13" r="5.500" fill="currentColor"/><path d="M23 20l-8 6 3 7h11v9M15 42h8l3-9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-zipla" viewBox="0 0 48 48"><path d="M24 6l13 15h-8v11H19V21h-8z" fill="currentColor"/><path d="M11 41h26" stroke="currentColor" stroke-width="4.500" stroke-linecap="round"/></symbol>
+<symbol id="s-silah" viewBox="0 0 48 48"><path d="M4 18h30l4-3h6v9h-9l-3 3H22l-3 9h-8l3-10H4z" fill="currentColor"/></symbol>
+<symbol id="s-canta" viewBox="0 0 48 48"><path d="M5 15h38v25H5z" fill="currentColor"/><path d="M17 15v-5h14v5" fill="none" stroke="currentColor" stroke-width="3.500"/><path d="M5 25h38" stroke="#1B2017" stroke-width="2.500"/></symbol>
+<symbol id="s-can" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></symbol>
+<symbol id="s-zirh" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 6-3.500 9.500-8 11-4.500-1.500-8-5-8-11V5z" fill="currentColor"/></symbol>
+<symbol id="s-konus" viewBox="0 0 48 48"><path d="M6 8h36v24H24l-10 9v-9H6z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<div id="sahne"><video id="video" playsinline muted></video><canvas id="tuval"></canvas></div>
+<div id="ust">
+  <div id="dokun"></div>
+
+  <div id="hud" aria-hidden="true">
+    <div id="durbun"><svg viewBox="-100 -100 200 200"><g id="dbCizgi"></g></svg></div>
+    <div id="nisan"><i></i><i></i><i></i><i></i><b></b></div><div id="vurus"></div><div id="yonler"></div>
+    <div id="sol"><canvas id="harita"></canvas><div id="telsiz"></div></div>
+    <div id="orta"><div id="gorev"><b id="gAd"></b><span id="gAlt"></span></div><div id="sayac"></div><div id="raunt"></div></div>
+    <div id="sag"><div id="olaylar"></div><div id="ekip"></div></div>
+    <div id="isaretler"></div>
+    <div id="bilgi"></div>
+    <div id="etki"><span id="etkiAd"></span><i><u></u></i></div>
+    <div id="canlar"><div class="g can"><svg><use href="#s-can"/></svg><b id="cCan">100</b><i><u></u></i></div><div class="g zirh"><svg><use href="#s-zirh"/></svg><b id="cZirh">0</b><i><u></u></i></div></div>
+    <div id="mermi"><div id="mAd"></div><div class="m"><b id="mSar">15</b><span id="mYed">/ 120</span></div><div id="mBomba"></div><div id="mPara"></div></div>
+    <div id="duyuru"><b></b><span></span></div>
+    <div id="ipucu"><span><kbd>W A S D</kbd>yürü</span><span><kbd>Sağ tık</kbd>dürbün</span><span><kbd>E</kbd>çöz, aç, kaldır</span><span><kbd>B</kbd>cephanelik</span><span><kbd>T</kbd>kod yaz</span><span><kbd>Enter</kbd>hemen başla</span></div>
+    <div id="yarali"><b>Yaralandın</b><span id="yYazi"></span><i><u></u></i></div>
+  </div>
+  <div id="kirmizi"></div><div id="beyaz"></div>
+
+  <div id="tuslar">
+    <div id="cubuk"><i></i></div>
+    <button id="t-ates" aria-label="Ateş"><svg><use href="#s-ates"/></svg></button><button id="t-nisan" aria-label="Dürbün"><svg><use href="#s-durbun"/></svg></button><button id="t-sarjor" aria-label="Şarjör"><svg><use href="#s-sarjor"/></svg></button><button id="t-bomba" aria-label="Bomba at"><svg><use href="#s-bomba"/></svg><b></b></button><button id="t-silah" aria-label="Silah değiştir"><svg><use href="#s-silah"/></svg></button><button id="t-comel" aria-label="Çömel"><svg><use href="#s-comel"/></svg></button><button id="t-zipla" aria-label="Zıpla"><svg><use href="#s-zipla"/></svg></button>
+    <button id="t-etki"></button><button id="t-kod">KOD</button><button id="t-canta" aria-label="Cephanelik"><svg><use href="#s-canta"/></svg></button><button id="t-konus" aria-label="Ekibe mesaj"><svg><use href="#s-konus"/></svg></button><button id="t-mola" aria-label="Ayarlar ve mola"><svg><use href="#s-ayar"/></svg></button><button id="t-hazir">Hazırım</button>
+  </div>
+  <div id="mesajlar"></div>
+
+  <div id="kod" role="dialog" aria-label="Kod gir"><div class="kutu"><div class="satir"><span id="kYazi"></span><button id="kKapat" aria-label="Kapat"><svg><use href="#s-x"/></svg></button></div><div id="kOner"></div><div id="kTus"></div><p id="kNot"></p></div></div>
+
+  <section id="e-yukleniyor"><h1>Gölge Timi</h1><div class="cubuk"><i id="yCubuk"></i></div><p id="yMetin">Hazırlanıyor</p></section>
+
+  <section id="e-giris"><div class="blok"><p class="bant">Operasyon</p><h1>Gölge Timi</h1><p class="alt">Akrep çetesi depoyu ve limanı ele geçirdi. Ekibini topla, bombayı imha et, rehineleri çıkar.</p>
+    <div class="ana"><button class="dugme buyuk" id="b-basla">Operasyona başla</button><button class="dugme" id="b-ekip">Ekip kur ya da katıl</button><button class="dugme" id="b-ayar">Ayarlar</button><button class="dugme" id="b-nasil">Tuşlar ve kodlar</button></div><div id="kimlik"></div></div></section>
+
+  <section id="e-kur"><div class="dosya"><header><h2>Görev dosyası</h2><button class="kapat" data-git="giris" aria-label="Kapat"><svg><use href="#s-x"/></svg></button></header>
+    <fieldset><legend>Nerede oynayacaksın?</legend><div class="sec" id="k-yer"></div></fieldset><p class="not" id="k-not"></p><fieldset id="k-alanF"><legend>Alanın genişliği</legend><div class="sec" id="k-alan"></div></fieldset><fieldset><legend>Zorluk</legend><div class="sec" id="k-zor"></div></fieldset><button class="dugme buyuk" id="b-git">Başla</button></div></section>
+
+  <section id="e-ekip"><div class="dosya"><header><h2>Ekip</h2><button class="kapat" id="ekKapat" aria-label="Kapat"><svg><use href="#s-x"/></svg></button></header><div id="ekGovde"></div><p class="not" id="ekNot" role="status"></p></div></section>
+
+  <section id="e-ayar"><div class="dosya"><header><h2>Ayarlar</h2><button class="kapat" id="ayKapat" aria-label="Kapat"><svg><use href="#s-x"/></svg></button></header><div id="ayGovde"></div></div></section>
+
+  <section id="e-nasil"><div class="dosya genis"><header><h2>Tuşlar ve kodlar</h2><button class="kapat" data-git="giris" aria-label="Kapat"><svg><use href="#s-x"/></svg></button></header><div id="naGovde"></div></div></section>
+
+  <section id="e-canta"><div class="canta"><header><h2>Cephanelik</h2><b id="caPara"></b><button class="kapat" id="caKapat" aria-label="Kapat"><svg><use href="#s-x"/></svg></button></header><div id="caSilah"></div><div id="caGerec"></div><p id="caNot" role="status"></p></div></section>
+
+  <section id="e-mola"><div class="dosya dar"><header><h2>Mola</h2></header><button class="dugme buyuk" id="b-devam">Devam et</button><button class="dugme" id="b-molaAyar">Ayarlar</button><button class="dugme" id="b-cik">Operasyondan çık</button></div></section>
+
+  <section id="e-son"><div class="dosya genis"><header><h2 id="sBas"></h2></header><div id="sGovde"></div><div class="ikili"><button class="dugme buyuk" id="b-yeniden">Yeni operasyon</button><button class="dugme" id="b-ana">Ana ekran</button></div></div></section>
+
+  <section id="e-hata"><div class="dosya dar"><header><h2 id="hBas"></h2></header><p id="hYazi"></p><button class="dugme buyuk" id="b-yineDene">Yeniden dene</button><button class="dugme" id="b-sanal">Sanal haritada oyna</button></div></section>
+
+  <div id="hizala"><div class="kutu"><b id="hzBas"></b><p id="hzYazi"></p><button class="dugme buyuk" id="b-hizala">Buradayım</button><button class="dugme" id="b-hizalaGec">Hizalamadan başla</button></div></div>
+</div>
+
+<script src="ayarlar.js"></script>
+<script src="kod/three.js"></script>
+<script src="kod/temel.js"></script>
+<script src="kod/model.js"></script>
+<script src="kod/asker.js"></script>
+<script src="kod/doku.js"></script>
+<script src="kod/harita.js"></script>
+<script src="kod/sahne.js"></script>
+<script src="kod/efekt.js"></script>
+<script src="kod/ses.js"></script>
+<script src="kod/muzik.js"></script>
+<script src="kod/telsiz.js"></script>
+<script src="kod/silah.js"></script>
+<script src="kod/oyuncu.js"></script>
+<script src="kod/bot.js"></script>
+<script src="kod/oyun.js"></script>
+<script src="kod/takip.js"></script>
+<script src="kod/alan.js"></script>
+<script src="kod/ekip.js"></script>
+<script src="kod/arayuz.js"></script>
+<script src="kod/kontrol.js"></script>
+<script src="kod/ana.js"></script>
+</body>
+</html>

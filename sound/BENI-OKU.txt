@@ -1,0 +1,20 @@
+MÜZİKLERİNİ BURAYA KOY
+
+MP3 dosyalarını bu klasöre yükle. Adları fark etmez.
+Oyun hepsini bulur, ada göre sırayla çalar, liste bitince başa döner.
+
+Sıralamak istersen başına numara yaz:
+  01 giriş.mp3
+  02 çatışma.mp3
+  03 kaçış.mp3
+
+Klasörde MP3 yoksa oyunun kendi operasyon müziği çalar.
+Müziği oyunun içinden Ayarlar > Müzik ile kapatıp açabilirsin.
+
+Nasıl yüklenir (GitHub sitesinden):
+  1. Bu klasörü aç: sound
+  2. Add file > Upload files
+  3. MP3'leri sürükle, Commit changes'a bas
+  4. Bir iki dakika bekle, oyunu yenile
+
+Yalnız kendi yaptığın ya da kullanma iznin olan müzikleri yükle, çünkü depo herkese açık.
