@@ -12,7 +12,7 @@ Beş raunt vardır: bölgeyi temizle, bombayı imha et, rehineyi kurtar, ikinci 
 2. **Add file > Upload files** ile MP3'lerini yükle, **Commit changes**'a bas.
 3. Bir iki dakika sonra oyunu yenile.
 
-Dosya adı fark etmez. Parçalar ada göre sırayla çalar, bitince başa döner. Sıralamak için başına `01`, `02` yaz. Klasörde MP3 yoksa oyunun kendi müziği çalar. Müzik, silah sesleri ve telsiz Ayarlar'dan ayrı ayrı kapanır.
+Dosya adı fark etmez, bir dosya en çok 25 MB olabilir. Parçalar ada göre sırayla çalar, bitince başa döner. Sıralamak için başına `01`, `02` yaz. Klasörde MP3 yoksa oyunun kendi müziği çalar. Müzik, silah sesleri ve telsiz Ayarlar'dan ayrı ayrı kapanır.
 
 ## Kodlar
 

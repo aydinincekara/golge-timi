@@ -17,4 +17,6 @@ Nasıl yüklenir (GitHub sitesinden):
   3. MP3'leri sürükle, Commit changes'a bas
   4. Bir iki dakika bekle, oyunu yenile
 
+GitHub sitesinden yüklenen bir dosya en çok 25 MB olabilir.
+
 Yalnız kendi yaptığın ya da kullanma iznin olan müzikleri yükle, çünkü depo herkese açık.

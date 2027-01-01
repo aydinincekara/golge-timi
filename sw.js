@@ -1,6 +1,6 @@
 /* Oyunu internetsiz de açar. Dosyalar önce ağdan istenir, ağ yoksa saklanan kopya kullanılır; böylece yeni sürüm hemen gelir.
    Müzik dosyalarına ve başka sitelere (Firebase) karışmaz. */
-const DEPO = 'golge-timi-1.0.0';
+const DEPO = 'golge-timi-1.0.1';
 const DOSYA = ['./', 'index.html', 'stil.css', 'ayarlar.js', 'manifest.webmanifest', 'ikon-192.png', 'ikon-512.png',
   ...['three', 'temel', 'model', 'asker', 'doku', 'harita', 'sahne', 'efekt', 'ses', 'muzik', 'telsiz', 'silah', 'oyuncu', 'bot', 'oyun', 'takip', 'alan', 'ekip', 'arayuz', 'kontrol', 'ana'].map(a => `kod/${a}.js`),
   ...['stencil', 'stencil-ek', 'saira-500', 'saira-500-ek', 'saira-700', 'saira-700-ek'].map(a => `yazi/${a}.woff2`)];
